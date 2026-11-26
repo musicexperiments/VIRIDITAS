@@ -28,6 +28,9 @@ NODES = {'tag': 2, 'anchor2': 3, 'anchor3': 4, 'anchor4': 5}
 for n in range(2, 10):
     HOSTS[f'tag{n}'] = f'uwb-tag{n}.local'
     NODES[f'tag{n}'] = n + 4
+# Triangle demo boards are always on Wi-Fi.
+for _r in ('speaker', 'left', 'right'):
+    HOSTS[f'demo_{_r}'] = f'demo-{_r}.local'
 ESPOTA = next((ROOT / '.arduino').rglob('tools/espota.py'), None)
 
 

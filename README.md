@@ -300,6 +300,35 @@ sample now and then to stay in step with the laptop's clock. Its stats show
 at the bottom of the window. Use `python3 audio_stream.py --host IP` if the
 `.local` name does not resolve.
 
+## Triangle demo
+
+Three boards: Left and Right stand still, and the Speaker board (with the
+MAX98357A amp, wired as in `firmware/speaker_test`) moves between them. It
+plays the rolling bassline from the MEAT website (kick + filtered saw bass,
+K B B B). Its position works the website's sliders: filter 200 Hz → 3000 Hz and
+tempo 130 → 170 BPM from Left to Right. Only the position along the Left→Right
+line counts, not the distance from it: the Speaker also measures the Left↔Right
+distance D (through Left) and uses `t = (dL² − dR² + D²) / 2D²`.
+If one board drops out (for example the Speaker is right on top of it), it uses
+the other one and D; if both drop out, the sound fades until they return.
+
+Everything runs from one script:
+
+```sh
+./demo.sh                     # full-screen circles + MEAT logo (Processing); Esc quits
+./demo.sh terminal            # numbers view in the terminal instead
+./demo.sh flash speaker       # flash a board over USB (speaker, left or right):
+                              # plug in only that board, or add its port
+./demo.sh ports               # list the boards' USB ports
+```
+
+Power Left and Right (a USB charger is fine) and plug the Speaker into the
+laptop. In the sketch, the up/down arrows (or + / -) set the volume, which the
+board remembers. The circles: Left, Speaker and Right on a line; halfway they
+are the same size, and moving toward a side grows that side's circle.
+The sound, tempo and filter settings are constants at the top of the sound
+section in `firmware/demo.h`; the sketch is `processing/triangle_demo`.
+
 ## Update over Wi-Fi
 
 After one USB flash of this firmware, both boards can be updated over the local
